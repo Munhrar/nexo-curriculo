@@ -1,0 +1,18 @@
+{
+  "name": "Nexo | Criador de currículos",
+  "short_name": "Nexo",
+  "description": "Crie currículos com 2.000 modelos, valide para ATS e exporte em PDF A4 — tudo no navegador, sem cadastro.",
+  "lang": "pt-BR",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0b1329",
+  "theme_color": "#0b1329",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

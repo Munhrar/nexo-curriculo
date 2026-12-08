@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Editor de currículos Nexo. Preencha seus dados em abas, escolha entre 2.000 modelos e baixe em PDF A4.">
+  <title>Editor de Currículo | Nexo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="resume-templates.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body class="editor-page" data-page="editor">
+  <script>
+    try {
+      var t = localStorage.getItem("nexo_theme");
+      if (!t) t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <header class="editor-header">
+    <div class="editor-header-left">
+      <a class="brand" href="index.html" aria-label="Nexo, página inicial">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V7l20 18V7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>nexo</span>
+      </a>
+      <nav class="editor-nav-links" aria-label="Páginas do Nexo">
+        <a href="index.html">Início</a>
+        <a href="modelos.html">Modelos (2.000)</a>
+        <a href="carta.html">Carta</a>
+        <a href="ats.html">Guia e ATS</a>
+      </nav>
+    </div>
+
+    <div class="doc-switcher-bar" aria-label="Versões de currículo">
+      <select class="doc-switcher-select" id="doc-switcher" aria-label="Selecionar currículo salvo"></select>
+      <button class="icon-button" id="doc-new-btn" type="button" title="Criar novo currículo"><span>+ Novo</span></button>
+      <button class="icon-button" id="doc-dup-btn" type="button" title="Duplicar currículo atual"><span>Duplicar</span></button>
+    </div>
+
+    <div class="editor-actions">
+      <button class="icon-button" id="undo-button" type="button" title="Desfazer (Ctrl+Z)" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 1 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-button" id="redo-button" type="button" title="Refazer (Ctrl+Y)" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 1 0 0 12h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <select class="control-select" id="sample-loader" aria-label="Carregar perfil de exemplo" style="width:auto;height:40px;">
+        <option value="">Carregar exemplo...</option>
+        <option value="produto">Exemplo: Product Designer</option>
+        <option value="tech">Exemplo: Engenheiro Full Stack</option>
+        <option value="executivo">Exemplo: Gerente Financeira</option>
+        <option value="estagio">Exemplo: Primeiro Emprego / Estágio</option>
+      </select>
+      <button class="icon-button" id="copy-ats-text-btn" type="button" title="Copiar currículo em texto puro para formulários ATS">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Texto ATS</span>
+      </button>
+      <button class="icon-button" id="import-button" type="button" title="Importar backup JSON">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v6h14v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Importar</span>
+      </button>
+      <input type="file" id="import-file" accept="application/json" hidden>
+      <button class="icon-button" id="export-button" type="button" title="Exportar backup JSON">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Exportar</span>
+      </button>
+      <button class="icon-button" id="theme-toggle" type="button" title="Alternar tema claro/escuro">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M2.5 12h2.5M19 12h2.5M4.5 19.5l1.8-1.8M17.7 6.3l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="button button-accent" id="print-button" type="button">Baixar PDF</button>
+    </div>
+  </header>
+
+  <div class="mobile-editor-switch no-print">
+    <div class="segmented-tabs segmented-tabs-light" id="mobile-view-tabs" role="tablist" aria-label="Alternar edição e prévia">
+      <button type="button" role="tab" class="active" data-mobile-view="edit">Editar conteúdo</button>
+      <button type="button" role="tab" data-mobile-view="preview">Visualizar A4</button>
+    </div>
+  </div>
+
+  <div class="editor-shell mobile-mode-edit" id="editor-shell">
+    <aside class="editor-sidebar">
+      <div>
+        <div class="sidebar-head">
+          <span>Seções</span>
+          <button id="reset-button" type="button">Limpar dados</button>
+        </div>
+        <nav class="section-nav" aria-label="Abas do currículo">
+          <button class="section-tab active" type="button" data-section="personal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 21c.5-5 3-7 8-7s7.5 2 8 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Dados pessoais</span>
+          </button>
+          <button class="section-tab" type="button" data-section="summary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Resumo</span>
+          </button>
+          <button class="section-tab" type="button" data-section="experience">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 7V4h8v3M3 12h18" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span>Experiência</span>
+          </button>
+          <button class="section-tab" type="button" data-section="education">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 2 9 2 12 0v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Formação</span>
+          </button>
+          <button class="section-tab" type="button" data-section="skills">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span>Habilidades</span>
+          </button>
+          <button class="section-tab" type="button" data-section="languages">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span>Idiomas</span>
+          </button>
+          <button class="section-tab" type="button" data-section="projects">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM9 11l-2 2 2 2M15 11l2 2-2 2M13 10l-2 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Projetos</span>
+          </button>
+          <button class="section-tab" type="button" data-section="design">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 0-3H12a2 2 0 0 1 0-4h3a6 6 0 0 0 6-6c0-3-4-5-9-5Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span>2.000 Modelos e Cor</span>
+          </button>
+          <button class="section-tab" type="button" data-section="ats">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Análise ATS</span>
+          </button>
+        </nav>
+      </div>
+      <div style="font-size:0.875rem;color:var(--muted);padding:0 8px;">
+        Modelo ativo: <strong id="active-model-badge" style="color:var(--ink);display:block;margin-top:2px;">Harvard</strong>
+      </div>
+    </aside>
+
+    <main class="editor-main">
+      <section class="form-panel" id="personal-panel">
+        <div class="panel-heading">
+          <h1>Dados pessoais</h1>
+          <p>Informações de cabeçalho usadas tanto no currículo quanto na carta de apresentação.</p>
+        </div>
+
+        <div class="photo-upload-row">
+          <div class="photo-thumb" id="photo-preview-box">MC</div>
+          <div class="photo-actions">
+            <label class="button button-outline" style="min-height:36px;padding:0 12px;">
+              Enviar foto
+              <input type="file" id="photo-input" accept="image/*" hidden>
+            </label>
+            <button type="button" class="button button-outline" id="photo-remove" style="min-height:36px;padding:0 12px;">Remover foto</button>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.875rem;cursor:pointer;">
+              <input type="checkbox" id="toggle-photo" checked> Exibir foto ou iniciais no modelo
+            </label>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field full"><span>Nome completo</span><input type="text" data-field="name" placeholder="Ex.: Marina Costa"></label>
+          <label class="field full"><span>Cargo desejado</span><input type="text" data-field="role" placeholder="Ex.: Product Designer Sênior"></label>
+          <label class="field"><span>E-mail</span><input type="email" data-field="email" placeholder="voce@email.com"></label>
+          <label class="field"><span>Telefone</span><input type="tel" data-field="phone" placeholder="(11) 99999-9999"></label>
+          <label class="field"><span>Cidade e estado</span><input type="text" data-field="location" placeholder="São Paulo, SP"></label>
+          <label class="field"><span>LinkedIn, GitHub ou portfólio</span><input type="text" data-field="link" placeholder="linkedin.com/in/voce"></label>
+        </div>
+      </section>
+
+      <section class="form-panel" id="summary-panel" hidden>
+        <div class="panel-heading">
+          <h2>Resumo profissional</h2>
+          <p>Apresente sua experiência, especialidades e objetivo em 3 a 5 linhas.</p>
+        </div>
+        <label class="field">
+          <span>Resumo</span>
+          <textarea data-field="summary" rows="7" maxlength="700" placeholder="Profissional com experiência em..."></textarea>
+          <small class="tabular" style="color:var(--muted);"><b id="summary-count">0</b>/700 caracteres</small>
+        </label>
+        <div style="margin-top:16px;">
+          <label class="field">
+            <span>Inserir frase de apoio por área</span>
+            <select id="summary-area-select">
+              <option value="">Escolha uma área para ver sugestões...</option>
+              <option value="Tecnologia">Tecnologia</option>
+              <option value="Administrativo & Finanças">Administrativo e Finanças</option>
+              <option value="Marketing & Vendas">Marketing e Vendas</option>
+              <option value="Saúde & Educação">Saúde e Educação</option>
+              <option value="Primeiro Emprego & Estágio">Primeiro Emprego e Estágio</option>
+            </select>
+          </label>
+          <div id="summary-suggestions" class="phrase-list" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <section class="form-panel" id="experience-panel" hidden>
+        <div class="panel-heading">
+          <h2>Experiência profissional</h2>
+          <p>Liste da mais recente para a mais antiga, destacando resultados mensuráveis.</p>
+        </div>
+        <div id="experience-list" class="item-list"></div>
+        <button class="add-item" type="button" data-add="experience">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Adicionar experiência
+        </button>
+      </section>
+
+      <section class="form-panel" id="education-panel" hidden>
+        <div class="panel-heading">
+          <h2>Formação acadêmica</h2>
+          <p>Graduação, pós-graduação, ensino técnico e certificações relevantes.</p>
+        </div>
+        <div id="education-list" class="item-list"></div>
+        <button class="add-item" type="button" data-add="education">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Adicionar formação
+        </button>
+      </section>
+
+      <section class="form-panel" id="skills-panel" hidden>
+        <div class="panel-heading">
+          <h2>Habilidades e níveis</h2>
+          <p>Adicione competências e ajuste o nível de domínio exibido em modelos com barras ou pontos.</p>
+        </div>
+        <div class="field">
+          <span>Nova habilidade</span>
+          <div class="input-action">
+            <input type="text" id="skill-input" placeholder="Ex.: Gestão de Projetos Ágeis" maxlength="45">
+            <button type="button" id="add-skill">Adicionar</button>
+          </div>
+        </div>
+        <div class="skills-editor-list" id="skills-list"></div>
+      </section>
+
+      <section class="form-panel" id="languages-panel" hidden>
+        <div class="panel-heading">
+          <h2>Idiomas</h2>
+          <p>Informe os idiomas que você domina e o nível atual.</p>
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <label class="field"><span>Idioma</span><input type="text" id="language-input" placeholder="Ex.: Inglês" maxlength="30"></label>
+          <label class="field"><span>Nível</span>
+            <select id="language-level">
+              <option>Básico</option>
+              <option selected>Intermediário</option>
+              <option>Avançado</option>
+              <option>Fluente</option>
+              <option>Nativo</option>
+            </select>
+          </label>
+        </div>
+        <button class="button button-accent" type="button" id="add-language">Adicionar idioma</button>
+        <div class="skills-editor-list" id="languages-list"></div>
+      </section>
+
+      <section class="form-panel" id="projects-panel" hidden>
+        <div class="panel-heading">
+          <h2>Projetos e certificações</h2>
+          <p>Ideal para portfólio, prêmios, publicações, voluntariado ou certificações técnicas.</p>
+        </div>
+        <div id="projects-list" class="item-list"></div>
+        <button class="add-item" type="button" data-add="projects">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Adicionar projeto ou certificação
+        </button>
+      </section>
+
+      <section class="form-panel" id="design-panel" hidden>
+        <div class="panel-heading">
+          <h2>Escolha entre os 2.000 modelos</h2>
+          <p>Troque a estrutura, paleta ou escala do texto sem perder nenhuma informação preenchida.</p>
+        </div>
+
+        <div class="design-controls-stack">
+          <div class="form-grid">
+            <label class="field">
+              <span>Buscar modelo ou área</span>
+              <input type="search" id="editor-model-search" placeholder="Ex.: Harvard, Tech, Zurique, ATS...">
+            </label>
+            <label class="field">
+              <span>Categoria</span>
+              <select id="editor-model-category"></select>
+            </label>
+          </div>
+
+          <div class="mini-catalog-grid" id="editor-model-grid"></div>
+
+          <div class="field">
+            <span>Cor de destaque personalizada</span>
+            <div class="color-options" id="color-options"></div>
+          </div>
+
+          <label class="field">
+            <span>Tamanho da fonte do documento</span>
+            <select id="font-scale-select">
+              <option value="compact">Compacto (ideal para caber em 1 página)</option>
+              <option value="normal" selected>Equilibrado (padrão A4)</option>
+              <option value="large">Amplo (leitura destacada)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-panel" id="ats-panel" hidden>
+        <div class="panel-heading">
+          <h2>Análise ATS em tempo real</h2>
+          <p>Diagnóstico automático de legibilidade, métricas e completude do seu currículo.</p>
+        </div>
+        <div class="score-meter" style="margin-bottom:10px;">
+          <span class="score-number" id="editor-ats-score">0</span>
+          <span>/ 100 pontos de prontidão</span>
+        </div>
+        <div class="ats-progress-track" style="margin-bottom:16px;" aria-hidden="true"><div class="ats-progress-fill" id="editor-ats-fill"></div></div>
+        <ul class="checklist" id="editor-ats-checklist"></ul>
+        <div style="margin-top:16px;">
+          <a class="button button-outline" href="ats.html">Comparar com descrição de vaga</a>
+        </div>
+      </section>
+
+      <div class="panel-navigation">
+        <button class="button button-outline" id="prev-section" type="button" disabled>Anterior</button>
+        <button class="button button-accent" id="next-section" type="button">Próximo: Resumo</button>
+      </div>
+    </main>
+
+    <section class="preview-panel" aria-label="Visualização A4">
+      <div class="preview-toolbar">
+        <div class="segmented-tabs segmented-tabs-light" id="preview-mode-tabs" role="tablist" aria-label="Modo de visualização">
+          <button type="button" role="tab" class="active" data-preview-mode="resume">Currículo A4</button>
+          <button type="button" role="tab" data-preview-mode="cover">Carta integrada</button>
+          <button type="button" role="tab" data-preview-mode="compare">Comparar 2 modelos</button>
+        </div>
+        <div class="fit-status" id="page-fit-status">
+          <strong class="tabular" id="page-fit-label">1 página A4</strong>
+          <button type="button" class="button button-outline" id="auto-fit-btn" style="min-height:30px;padding:0 10px;" hidden>Ajustar para 1 página</button>
+        </div>
+        <div class="zoom-controls">
+          <button id="zoom-out" type="button" aria-label="Diminuir zoom">-</button>
+          <span class="tabular" id="zoom-label">72%</span>
+          <button id="zoom-in" type="button" aria-label="Aumentar zoom">+</button>
+        </div>
+      </div>
+
+      <div class="preview-canvas" id="preview-canvas">
+        <div class="preview-scale-anchor" id="resume-preview-mount"></div>
+        <div class="compare-grid" id="compare-mount" hidden></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="templates-data.js"></script>
+  <script src="resume-renderer.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

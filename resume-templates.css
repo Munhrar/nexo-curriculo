@@ -1,0 +1,909 @@
+/* Motor visual dos 2000 modelos A4 (25 arquiteturas x 8 acabamentos x 10 paletas) */
+.resume-sheet {
+  --cv-accent: #2563eb;
+  --cv-accent-dark: #1e3a8a;
+  --cv-accent-soft: #eff6ff;
+  --cv-sidebar: #0f172a;
+  --cv-ink-on-dark: #f8fafc;
+  --cv-ink: #0f172a;
+  --cv-muted: #475569;
+  --cv-border: #dbe3ef;
+  --cv-pad: 16mm;
+  --cv-gap: 12px;
+  --cv-base: 10pt;
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: var(--cv-ink);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: var(--cv-base);
+  line-height: 1.48;
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.16);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+
+.resume-sheet * {
+  box-sizing: border-box;
+}
+
+/* Escalas e tipografias dos presets */
+.resume-sheet.font-sans {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+.resume-sheet.font-display .cv-name,
+.resume-sheet.font-display .cv-section-title {
+  font-family: "Sora", "Inter", sans-serif;
+}
+.resume-sheet.font-editorial {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.resume-sheet.font-editorial .cv-contact-bar,
+.resume-sheet.font-editorial .cv-entry-date {
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.resume-sheet.density-airy {
+  --cv-pad: 18mm;
+  --cv-gap: 15px;
+  line-height: 1.56;
+}
+.resume-sheet.density-compact {
+  --cv-pad: 12.5mm;
+  --cv-gap: 9px;
+  --cv-base: 9.4pt;
+  line-height: 1.38;
+}
+
+.resume-sheet.scale-compact {
+  --cv-base: 9pt;
+}
+.resume-sheet.scale-large {
+  --cv-base: 10.6pt;
+}
+
+/* Tipografia interna do currículo */
+.cv-name {
+  margin: 0 0 3px;
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--cv-ink);
+}
+.cv-role {
+  margin: 0;
+  font-size: 11pt;
+  font-weight: 600;
+  color: var(--cv-accent);
+}
+.cv-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 8.6pt;
+  color: var(--cv-muted);
+}
+.cv-contact-item {
+  word-break: break-word;
+}
+.cv-contact-item.has-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.cv-contact-item.has-icon svg {
+  width: 11px;
+  height: 11px;
+  opacity: 0.78;
+  flex-shrink: 0;
+}
+
+.cv-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 15pt;
+  color: #fff;
+  background: var(--cv-accent);
+}
+.cv-avatar.has-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cv-header-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cv-section {
+  margin-bottom: var(--cv-gap);
+}
+.cv-section:last-child {
+  margin-bottom: 0;
+}
+.cv-section-title {
+  margin: 0 0 7px;
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cv-accent-dark);
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--cv-border);
+}
+
+.resume-sheet.rule-accent .cv-section-title {
+  border-bottom-color: var(--cv-accent);
+}
+.resume-sheet.rule-bold .cv-section-title {
+  border-bottom: 2px solid var(--cv-ink);
+  color: var(--cv-ink);
+}
+.resume-sheet.rule-tinted .cv-section-title {
+  border-bottom: 0;
+  background: var(--cv-accent-soft);
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: var(--cv-accent-dark);
+}
+.resume-sheet.rule-double .cv-section-title {
+  border-bottom: 3px double var(--cv-accent-dark);
+  color: var(--cv-ink);
+}
+.resume-sheet.rule-dotted .cv-section-title {
+  border-bottom: 1.5px dotted var(--cv-accent);
+  color: var(--cv-accent-dark);
+}
+.resume-sheet.rule-left-bar .cv-section-title {
+  border-bottom: 0;
+  border-left: 3px solid var(--cv-accent);
+  padding: 2px 0 2px 8px;
+  color: var(--cv-ink);
+}
+
+.cv-summary-text {
+  margin: 0;
+  color: #1e293b;
+}
+
+.cv-entry {
+  margin-bottom: 9px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.cv-entry:last-child {
+  margin-bottom: 0;
+}
+.cv-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.cv-entry-title {
+  display: block;
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--cv-ink);
+}
+.cv-entry-sub {
+  display: block;
+  font-size: 9pt;
+  font-weight: 500;
+  color: var(--cv-accent-dark);
+}
+.cv-entry-date {
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: var(--cv-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cv-entry-desc {
+  margin: 4px 0 0;
+  color: #334155;
+  font-size: 9.2pt;
+}
+.cv-bullets {
+  margin: 4px 0 0;
+  padding-left: 15px;
+  color: #334155;
+  font-size: 9.1pt;
+  line-height: 1.44;
+  display: grid;
+  gap: 2.5px;
+}
+
+/* Competências e idiomas */
+.cv-inline-list {
+  margin: 0;
+  color: #1e293b;
+}
+.cv-skill-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
+}
+.cv-skill-grid li {
+  position: relative;
+  padding-left: 11px;
+  font-size: 9.2pt;
+}
+.cv-skill-grid li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cv-accent);
+}
+
+.cv-skill-bars {
+  display: grid;
+  gap: 7px;
+}
+.cv-skill-bar-label {
+  font-size: 8.8pt;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.cv-skill-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.cv-skill-track i {
+  display: block;
+  height: 100%;
+  background: var(--cv-accent);
+  border-radius: 999px;
+}
+
+.cv-skill-dots {
+  display: grid;
+  gap: 6px;
+}
+.cv-skill-dot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 9pt;
+}
+.cv-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.cv-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.35);
+}
+.cv-dots i.filled {
+  background: var(--cv-accent);
+}
+
+.cv-lang-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+}
+.cv-lang-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9pt;
+}
+.cv-lang-list span {
+  color: var(--cv-muted);
+}
+
+/* Estruturas base: coluna única e duas colunas */
+.cv-header-single {
+  padding: var(--cv-pad) var(--cv-pad) 12px;
+}
+.cv-single-body {
+  padding: 6px var(--cv-pad) var(--cv-pad);
+}
+.cv-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 16px;
+  margin-bottom: var(--cv-gap);
+}
+
+.cv-two-col-shell {
+  display: grid;
+  min-height: 297mm;
+}
+.cv-left-rail {
+  grid-template-columns: 68mm 1fr;
+}
+.cv-right-rail {
+  grid-template-columns: 1fr 66mm;
+  min-height: calc(297mm - 34mm);
+}
+.cv-balanced-cols {
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: calc(297mm - 36mm);
+}
+
+.cv-main {
+  padding: var(--cv-pad);
+}
+.cv-sidebar {
+  padding: var(--cv-pad) 12mm;
+}
+
+/* 1. Clássico Harvard */
+.layout-classic-harvard .cv-header-single {
+  text-align: center;
+  border-bottom: 1.5px solid var(--cv-ink);
+  margin: 0 var(--cv-pad);
+  padding: var(--cv-pad) 0 10px;
+}
+.layout-classic-harvard .cv-header-title-group {
+  justify-content: center;
+}
+.layout-classic-harvard .cv-contact-bar {
+  justify-content: center;
+}
+
+/* 2. Barra Lateral Escura */
+.layout-modern-sidebar-left .cv-sidebar {
+  background: var(--cv-sidebar);
+  color: var(--cv-ink-on-dark);
+}
+.layout-modern-sidebar-left .cv-sidebar .cv-name {
+  color: #ffffff;
+  font-size: 16pt;
+  margin-top: 10px;
+}
+.layout-modern-sidebar-left .cv-sidebar .cv-role {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 9.5pt;
+  margin-bottom: 14px;
+}
+.layout-modern-sidebar-left .cv-sidebar .cv-section-title {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+  background: transparent;
+  padding-left: 0;
+}
+.layout-modern-sidebar-left .cv-sidebar .cv-contact-item,
+.layout-modern-sidebar-left .cv-sidebar .cv-lang-list span {
+  color: rgba(255, 255, 255, 0.78);
+}
+.layout-modern-sidebar-left .cv-sidebar .cv-sidebar-contact {
+  display: grid;
+  gap: 5px;
+  font-size: 8.6pt;
+}
+.layout-modern-sidebar-left .cv-sidebar .cv-skill-track {
+  background: rgba(255, 255, 255, 0.18);
+}
+.layout-modern-sidebar-left .cv-sidebar .cv-skill-track i {
+  background: #ffffff;
+}
+
+/* 3. Painel Lateral Tonal */
+.layout-modern-sidebar-right .cv-header-split {
+  padding: var(--cv-pad) var(--cv-pad) 12px;
+  border-bottom: 2px solid var(--cv-accent);
+}
+.layout-modern-sidebar-right .cv-sidebar {
+  background: var(--cv-accent-soft);
+  border-left: 1px solid var(--cv-border);
+}
+
+/* 4. Faixa Executiva */
+.layout-executive-banner .cv-header-single {
+  background: var(--cv-sidebar);
+  color: #ffffff;
+  padding: 16mm var(--cv-pad) 12mm;
+}
+.layout-executive-banner .cv-name {
+  color: #ffffff;
+}
+.layout-executive-banner .cv-role {
+  color: #cbd5e1;
+}
+.layout-executive-banner .cv-contact-bar {
+  color: #cbd5e1;
+}
+.layout-executive-banner .cv-single-body {
+  padding-top: 14px;
+}
+
+/* 5. Grade Suíça Editorial */
+.layout-editorial-swiss .cv-header-swiss {
+  padding: var(--cv-pad) var(--cv-pad) 12px;
+  border-bottom: 3px solid var(--cv-ink);
+}
+.layout-editorial-swiss .cv-name {
+  font-size: 24pt;
+  letter-spacing: -0.04em;
+}
+.layout-editorial-swiss .cv-swiss-body {
+  padding: 12px var(--cv-pad) var(--cv-pad);
+}
+.layout-editorial-swiss .cv-section {
+  display: grid;
+  grid-template-columns: 44mm 1fr;
+  gap: 14px;
+  align-items: start;
+  padding-top: 8px;
+  border-top: 1px solid var(--cv-border);
+}
+.layout-editorial-swiss .cv-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.layout-editorial-swiss .cv-section-title {
+  border-bottom: 0;
+  padding: 0;
+  background: transparent;
+  margin: 0;
+}
+
+/* 6. Minimalista Flow */
+.layout-minimal-flow .cv-header-single {
+  border-left: 4px solid var(--cv-accent);
+  margin: var(--cv-pad) var(--cv-pad) 10px;
+  padding: 2px 0 2px 14px;
+}
+.layout-minimal-flow .cv-section-title {
+  border-bottom: 0;
+  letter-spacing: 0.08em;
+  color: var(--cv-accent);
+}
+
+/* 7. Linha do Tempo */
+.layout-timeline-modern .cv-sidebar {
+  background: var(--cv-accent-soft);
+  border-right: 1px solid var(--cv-border);
+}
+.layout-timeline-modern .cv-sidebar .cv-name {
+  font-size: 16pt;
+  margin-top: 10px;
+}
+.layout-timeline-modern .cv-sidebar .cv-sidebar-contact {
+  display: grid;
+  gap: 5px;
+  font-size: 8.6pt;
+  color: var(--cv-muted);
+}
+.cv-timeline-entry {
+  position: relative;
+  padding-left: 14px;
+  border-left: 1.5px solid var(--cv-accent);
+}
+.cv-timeline-entry::before {
+  content: "";
+  position: absolute;
+  left: -4.5px;
+  top: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cv-accent);
+}
+
+/* 8. Cabeçalho Bicolor */
+.layout-split-header-two-col .cv-header-split {
+  background: linear-gradient(90deg, var(--cv-sidebar) 0%, var(--cv-accent-dark) 100%);
+  color: #fff;
+  padding: 14mm var(--cv-pad) 12mm;
+}
+.layout-split-header-two-col .cv-name {
+  color: #fff;
+}
+.layout-split-header-two-col .cv-role {
+  color: #e2e8f0;
+}
+.layout-split-header-two-col .cv-contact-bar {
+  color: #cbd5e1;
+}
+.layout-split-header-two-col .cv-sidebar {
+  background: #f8fafc;
+}
+
+/* 9. Moldura Monograma */
+.layout-framed-monogram {
+  padding: 8mm;
+}
+.layout-framed-monogram::after {
+  content: "";
+  position: absolute;
+  inset: 7mm;
+  border: 1.5px solid var(--cv-accent);
+  pointer-events: none;
+}
+.layout-framed-monogram .cv-header-single {
+  padding: 10mm 10mm 8px;
+  text-align: center;
+}
+.layout-framed-monogram .cv-header-title-group {
+  justify-content: center;
+}
+.layout-framed-monogram .cv-contact-bar {
+  justify-content: center;
+}
+.layout-framed-monogram .cv-single-body {
+  padding: 8px 10mm 10mm;
+}
+
+/* 10. Técnico Compacto */
+.layout-tech-compact .cv-header-single {
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--cv-accent);
+}
+.layout-tech-compact .cv-name {
+  font-size: 18pt;
+}
+.layout-tech-compact .cv-skill-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 11. Estruturado Europass */
+.layout-europass-structured .cv-header-swiss {
+  background: var(--cv-accent-soft);
+  padding: 14mm var(--cv-pad) 10mm;
+  border-bottom: 2px solid var(--cv-accent);
+}
+.layout-europass-structured .cv-swiss-body {
+  padding: 12px var(--cv-pad) var(--cv-pad);
+}
+.layout-europass-structured .cv-section {
+  display: grid;
+  grid-template-columns: 46mm 1fr;
+  gap: 14px;
+  margin-bottom: 11px;
+}
+.layout-europass-structured .cv-section-title {
+  border-bottom: 0;
+  border-right: 2px solid var(--cv-accent);
+  padding: 0 10px 0 0;
+  text-align: right;
+  background: transparent;
+}
+
+/* 12. Bloco Geométrico Canva */
+.layout-bold-block-canva .cv-sidebar {
+  background: var(--cv-accent);
+  color: #ffffff;
+}
+.layout-bold-block-canva .cv-sidebar .cv-name {
+  color: #ffffff;
+  font-size: 16pt;
+  margin-top: 10px;
+}
+.layout-bold-block-canva .cv-sidebar .cv-role {
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 12px;
+}
+.layout-bold-block-canva .cv-sidebar .cv-section-title {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.35);
+  background: transparent;
+  padding-left: 0;
+}
+.layout-bold-block-canva .cv-sidebar .cv-contact-item,
+.layout-bold-block-canva .cv-sidebar .cv-lang-list span {
+  color: rgba(255, 255, 255, 0.86);
+}
+.layout-bold-block-canva .cv-sidebar .cv-sidebar-contact {
+  display: grid;
+  gap: 5px;
+  font-size: 8.6pt;
+}
+.layout-bold-block-canva .cv-sidebar .cv-skill-track {
+  background: rgba(255, 255, 255, 0.25);
+}
+.layout-bold-block-canva .cv-sidebar .cv-skill-track i {
+  background: #ffffff;
+}
+.layout-bold-block-canva .cv-avatar {
+  background: #ffffff;
+  color: var(--cv-accent-dark);
+}
+
+/* 13. Superfícies Suaves */
+.layout-pastel-soft-card .cv-header-split {
+  padding: var(--cv-pad) var(--cv-pad) 12px;
+  background: var(--cv-accent-soft);
+}
+.layout-pastel-soft-card .cv-avatar {
+  border-radius: 14px;
+}
+.layout-pastel-soft-card .cv-sidebar .cv-section {
+  background: #f8fafc;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--cv-border);
+}
+
+/* 14. Infográfico de Níveis */
+.layout-infographic-bars .cv-header-split {
+  padding: var(--cv-pad) var(--cv-pad) 12px;
+  border-bottom: 1px solid var(--cv-border);
+}
+.layout-infographic-bars .cv-sidebar {
+  background: #f8fafc;
+  border-left: 2px solid var(--cv-accent);
+}
+
+/* 15. Acadêmico & Pesquisa */
+.layout-academic-lattes .cv-header-classic {
+  padding: var(--cv-pad) var(--cv-pad) 10px;
+  border-bottom: 2px solid var(--cv-ink);
+}
+.layout-academic-lattes .cv-name {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* 16. Fita Assimétrica */
+.layout-ribbon-header .cv-header-single {
+  background: linear-gradient(125deg, var(--cv-accent-soft) 0%, #ffffff 70%);
+  border-top: 6px solid var(--cv-accent);
+  padding: 13mm var(--cv-pad) 10mm;
+}
+
+/* 17. Editorial Masthead */
+.layout-magazine-masthead .cv-header-masthead {
+  padding: 14mm var(--cv-pad) 10px;
+  border-bottom: 3px double var(--cv-ink);
+}
+.layout-magazine-masthead .cv-name {
+  font-size: 27pt;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.layout-magazine-masthead .cv-masthead-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.layout-magazine-masthead .cv-sidebar {
+  border-left: 1px solid var(--cv-border);
+}
+
+/* 18. Executivo 1 Página */
+.layout-compact-onepage {
+  --cv-pad: 12mm;
+  --cv-gap: 9px;
+}
+.layout-compact-onepage .cv-header-single {
+  border-bottom: 1.5px solid var(--cv-accent);
+  padding-bottom: 8px;
+}
+
+/* 19. Borda Cromática */
+.layout-gradient-accent-top {
+  border-top: 8px solid var(--cv-accent);
+}
+.layout-gradient-accent-top .cv-entry {
+  padding-left: 10px;
+  border-left: 2px solid var(--cv-accent-soft);
+}
+
+/* 20. ATS Puro Universal */
+.layout-clean-ats-pure .cv-header-single {
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 10px;
+}
+.layout-clean-ats-pure .cv-role {
+  color: #334155;
+}
+.layout-clean-ats-pure .cv-section-title {
+  color: #0f172a;
+  border-bottom-color: #cbd5e1;
+  background: transparent;
+  padding-left: 0;
+}
+
+/* 21. Duotone Assimétrico */
+.layout-duotone-split .cv-sidebar {
+  background: linear-gradient(180deg, var(--cv-accent) 0%, var(--cv-sidebar) 36%);
+  color: #ffffff;
+}
+.layout-duotone-split .cv-sidebar .cv-name {
+  color: #ffffff;
+  font-size: 16pt;
+  margin-top: 10px;
+}
+.layout-duotone-split .cv-sidebar .cv-role {
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 14px;
+}
+.layout-duotone-split .cv-sidebar .cv-section-title {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.28);
+  background: transparent;
+  padding-left: 0;
+}
+.layout-duotone-split .cv-sidebar .cv-contact-item,
+.layout-duotone-split .cv-sidebar .cv-lang-list span {
+  color: rgba(255, 255, 255, 0.82);
+}
+.layout-duotone-split .cv-sidebar .cv-sidebar-contact {
+  display: grid;
+  gap: 5px;
+  font-size: 8.6pt;
+}
+.layout-duotone-split .cv-sidebar .cv-skill-track {
+  background: rgba(255, 255, 255, 0.2);
+}
+.layout-duotone-split .cv-sidebar .cv-skill-track i {
+  background: #ffffff;
+}
+
+/* 22. Serifa Centralizada */
+.layout-minimal-centered-serif .cv-header-single {
+  text-align: center;
+  padding-bottom: 14px;
+}
+.layout-minimal-centered-serif .cv-header-title-group,
+.layout-minimal-centered-serif .cv-contact-bar {
+  justify-content: center;
+}
+.layout-minimal-centered-serif .cv-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22pt;
+}
+
+/* 23. Grade Corporativa */
+.layout-corporate-grid .cv-header-swiss {
+  background: var(--cv-accent-soft);
+  padding: 14mm var(--cv-pad) 10mm;
+  border-top: 5px solid var(--cv-accent);
+}
+.layout-corporate-grid .cv-swiss-body {
+  padding: 12px var(--cv-pad) var(--cv-pad);
+}
+.layout-corporate-grid .cv-section {
+  display: grid;
+  grid-template-columns: 42mm 1fr;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cv-border);
+}
+
+/* 24. Faixa Diagonal Studio */
+.layout-creative-diagonal .cv-header-split {
+  background: linear-gradient(112deg, var(--cv-sidebar) 0%, var(--cv-accent) 62%, var(--cv-accent-soft) 62.5%);
+  color: #ffffff;
+  padding: 14mm var(--cv-pad) 12mm;
+}
+.layout-creative-diagonal .cv-name {
+  color: #ffffff;
+}
+.layout-creative-diagonal .cv-role,
+.layout-creative-diagonal .cv-contact-bar {
+  color: #e2e8f0;
+}
+.layout-creative-diagonal .cv-sidebar {
+  background: #f8fafc;
+}
+
+/* 25. Jurídico & Institucional */
+.layout-legal-formal .cv-header-single {
+  border-top: 4px solid var(--cv-ink);
+  border-bottom: 1.5px solid var(--cv-accent);
+  margin: var(--cv-pad) var(--cv-pad) 10px;
+  padding: 10px 0;
+}
+.layout-legal-formal .cv-name {
+  letter-spacing: 0.01em;
+}
+
+/* Carta de Apresentação A4 */
+.cover-sheet .cover-header {
+  border-bottom: 2px solid var(--cv-accent);
+}
+.cover-body {
+  padding: 14mm var(--cv-pad) var(--cv-pad);
+  display: grid;
+  gap: 14px;
+  font-size: 10.2pt;
+  line-height: 1.65;
+}
+.cover-meta {
+  padding: 12px 14px;
+  background: var(--cv-accent-soft);
+  border-left: 3px solid var(--cv-accent);
+  border-radius: 4px;
+}
+.cover-meta p {
+  margin: 0 0 4px;
+}
+.cover-meta p:last-child {
+  margin-bottom: 0;
+}
+.cover-paragraph {
+  margin: 0;
+  color: #1e293b;
+}
+.cover-signoff {
+  margin-top: 12px;
+}
+.cover-signoff p {
+  margin: 0 0 6px;
+  color: var(--cv-muted);
+}
+
+/* Impressão / Exportação em PDF A4 */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .no-print,
+  .site-header,
+  .site-footer,
+  .editor-header,
+  .editor-sidebar,
+  .editor-main,
+  .preview-toolbar,
+  .toast,
+  .carta-controls {
+    display: none !important;
+  }
+  .editor-shell,
+  .preview-panel,
+  .preview-canvas,
+  .carta-layout,
+  .carta-preview-wrap {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+  .resume-sheet {
+    box-shadow: none !important;
+    transform: none !important;
+    margin: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crie uma carta de apresentação combinando exatamente com o modelo do seu currículo no Nexo.">
+  <title>Carta de Apresentação | Nexo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="resume-templates.css">
+</head>
+<body data-page="cover">
+  <script>
+    try {
+      var t = localStorage.getItem("nexo_theme");
+      if (!t) t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Nexo, página inicial">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V7l20 18V7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>nexo</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="modelos.html">Modelos</a>
+        <a href="editor.html">Editor</a>
+        <a class="active" href="carta.html">Carta de Apresentação</a>
+        <a href="ats.html">Guia e ATS</a>
+      </nav>
+      <div class="header-right">
+        <button class="button button-accent" id="carta-print-btn" type="button">Baixar Carta em PDF</button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M2.5 12h2.5M19 12h2.5M4.5 19.5l1.8-1.8M17.7 6.3l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Menu móvel">
+      <a href="index.html">Início</a>
+      <a href="modelos.html">Modelos (2.000)</a>
+      <a href="editor.html">Editor</a>
+      <a href="carta.html">Carta de Apresentação</a>
+      <a href="ats.html">Guia e ATS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tool-page-head no-print">
+      <div class="container tool-head-row">
+        <div>
+          <h1>Carta de apresentação coordenada</h1>
+          <p>Sincronizada com seu nome, cargo e paleta ativa do editor. Escolha uma estrutura pronta e adapte em segundos.</p>
+        </div>
+        <div class="segmented-tabs segmented-tabs-light" id="cover-preset-tabs" role="tablist" aria-label="Roteiro da carta"></div>
+      </div>
+    </section>
+
+    <section class="container split-workspace carta-layout">
+      <div class="panel-box carta-controls no-print">
+        <label class="field"><span>Destinatário</span><input type="text" data-cover-field="recipient"></label>
+        <label class="field"><span>Empresa</span><input type="text" data-cover-field="company"></label>
+        <label class="field"><span>Vaga pretendida</span><input type="text" data-cover-field="targetRole"></label>
+        <label class="field"><span>Local e data</span><input type="text" data-cover-field="cityDate"></label>
+        <label class="field"><span>Assunto</span><input type="text" data-cover-field="subject"></label>
+        <label class="field"><span>Saudação</span><input type="text" data-cover-field="greeting"></label>
+        <label class="field"><span>Parágrafo de abertura</span><textarea rows="4" data-cover-field="opening"></textarea></label>
+        <label class="field"><span>Principais resultados</span><textarea rows="4" data-cover-field="body"></textarea></label>
+        <label class="field"><span>Encerramento</span><textarea rows="3" data-cover-field="closing"></textarea></label>
+        <div style="display:grid;gap:8px;">
+          <button type="button" class="button button-outline" id="carta-sync-btn">Aplicar roteiro com empresa e vaga</button>
+          <button type="button" class="button button-outline" id="carta-copy-btn">Copiar texto da carta</button>
+        </div>
+      </div>
+
+      <div class="carta-preview-wrap">
+        <div class="carta-scale-box" id="carta-preview-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V7l20 18V7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>nexo</span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="modelos.html">Modelos (2.000)</a>
+        <a href="editor.html">Editor</a>
+        <a href="ats.html">Guia e ATS</a>
+      </div>
+      <small>Nexo. Carta de apresentação A4.</small>
+    </div>
+  </footer>
+
+  <script src="templates-data.js"></script>
+  <script src="resume-renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore 2.000 modelos de currículo profissionais inspirados nos melhores estúdios globais. Filtre por profissão, ATS, colunas e cor.">
+  <title>Modelos de Currículo | Nexo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="resume-templates.css">
+</head>
+<body data-page="catalog">
+  <script>
+    try {
+      var t = localStorage.getItem("nexo_theme");
+      if (!t) t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Nexo, página inicial">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V7l20 18V7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>nexo</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a class="active" href="modelos.html">Modelos</a>
+        <a href="editor.html">Editor</a>
+        <a href="carta.html">Carta de Apresentação</a>
+        <a href="ats.html">Guia e ATS</a>
+      </nav>
+      <div class="header-right">
+        <a class="button button-accent" href="editor.html">Abrir editor</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M2.5 12h2.5M19 12h2.5M4.5 19.5l1.8-1.8M17.7 6.3l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Menu móvel">
+      <a href="index.html">Início</a>
+      <a href="modelos.html">Modelos (2.000)</a>
+      <a href="editor.html">Editor</a>
+      <a href="carta.html">Carta de Apresentação</a>
+      <a href="ats.html">Guia e ATS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tool-page-head">
+      <div class="container tool-head-row">
+        <div>
+          <h1>Catálogo de modelos de currículo</h1>
+          <p>Escolha entre 2.000 variações inspiradas em Resume.io, Novorésumé, FlowCV, Zety, Enhancv, Kickresume, Canva, Harvard e Europass.</p>
+        </div>
+        <div class="segmented-tabs segmented-tabs-light" id="catalog-preview-source" role="tablist" aria-label="Dados exibidos nas prévias">
+          <button type="button" role="tab" class="active" data-preview-src="sample">Dados demonstrativos</button>
+          <button type="button" role="tab" data-preview-src="user">Meus dados salvos</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="catalog-toolbar">
+        <div class="category-tabs" id="catalog-category-tabs" role="tablist" aria-label="Categorias de currículo"></div>
+
+        <div class="filter-controls-row">
+          <input type="search" class="control-input" id="catalog-search" placeholder="Buscar por cargo, cidade ou estilo (ex.: Estocolmo, Advogado, Dev, Harvard)...">
+          <select class="control-select" id="filter-layout" aria-label="Filtrar por arquitetura">
+            <option value="all">Todas as arquiteturas (25)</option>
+          </select>
+          <select class="control-select" id="filter-palette" aria-label="Filtrar por paleta">
+            <option value="all">Todas as paletas (10)</option>
+          </select>
+          <select class="control-select" id="filter-columns" aria-label="Filtrar por colunas">
+            <option value="all">Qualquer coluna</option>
+            <option value="1">1 coluna (ATS)</option>
+            <option value="2">2 colunas</option>
+          </select>
+          <select class="control-select" id="filter-photo" aria-label="Filtrar por foto">
+            <option value="all">Foto ou sem foto</option>
+            <option value="yes">Com espaço para foto</option>
+            <option value="no">Sem foto (formal)</option>
+          </select>
+          <button type="button" class="button button-outline" id="reset-filters">Limpar</button>
+        </div>
+      </div>
+
+      <div class="catalog-status-bar">
+        <span class="tabular" id="catalog-count">Carregando 2.000 modelos...</span>
+        <span class="tabular" id="catalog-page-info">Página 1</span>
+      </div>
+
+      <div class="models-grid" id="models-grid"></div>
+      <nav class="pagination-bar" id="pagination-bar" aria-label="Paginação do catálogo"></nav>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="template-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-info">
+        <div>
+          <h2 id="modal-title">Modelo</h2>
+          <p id="modal-desc"></p>
+        </div>
+        <div class="modal-specs" id="modal-specs"></div>
+        <div style="display:grid;gap:10px;">
+          <a class="button button-accent" id="modal-use-btn" href="editor.html">Usar este modelo no editor</a>
+          <button class="button button-outline" id="modal-close-btn" type="button">Fechar visualização</button>
+        </div>
+      </div>
+      <div class="modal-preview-stage">
+        <div class="modal-scale-box" id="modal-preview-mount"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V7l20 18V7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>nexo</span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="editor.html">Editor</a>
+        <a href="carta.html">Carta de Apresentação</a>
+        <a href="ats.html">Guia e ATS</a>
+      </div>
+      <small>Nexo. Catálogo de 2.000 modelos A4.</small>
+    </div>
+  </footer>
+
+  <script src="templates-data.js"></script>
+  <script src="resume-renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

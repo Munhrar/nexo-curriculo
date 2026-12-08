@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare seu currículo com a descrição da vaga para vencer filtros ATS e copie frases prontas de impacto por área.">
+  <title>Verificador ATS e Guia de Frases | Nexo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="ats">
+  <script>
+    try {
+      var t = localStorage.getItem("nexo_theme");
+      if (!t) t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Nexo, página inicial">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V7l20 18V7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>nexo</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="modelos.html">Modelos</a>
+        <a href="editor.html">Editor</a>
+        <a href="carta.html">Carta de Apresentação</a>
+        <a class="active" href="ats.html">Guia e ATS</a>
+      </nav>
+      <div class="header-right">
+        <a class="button button-accent" href="editor.html">Ajustar no editor</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M2.5 12h2.5M19 12h2.5M4.5 19.5l1.8-1.8M17.7 6.3l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Menu móvel">
+      <a href="index.html">Início</a>
+      <a href="modelos.html">Modelos (2.000)</a>
+      <a href="editor.html">Editor</a>
+      <a href="carta.html">Carta de Apresentação</a>
+      <a href="ats.html">Guia e ATS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tool-page-head">
+      <div class="container tool-head-row">
+        <div>
+          <h1>Verificador ATS e banco de frases</h1>
+          <p>Analise seu currículo salvo contra os requisitos reais de uma vaga e copie frases de resultados prontas para adaptar.</p>
+        </div>
+        <div class="segmented-tabs segmented-tabs-light" id="ats-page-tabs" role="tablist" aria-label="Ferramentas de carreira">
+          <button type="button" role="tab" class="active" data-ats-tab="matcher">Comparador de vaga ATS</button>
+          <button type="button" role="tab" data-ats-tab="phrases">Banco de frases por área</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="ats-matcher-view">
+      <div class="ats-grid">
+        <div class="panel-box">
+          <h2 style="margin:0;font-family:Sora,sans-serif;font-size:1.35rem;">Cole a descrição da vaga</h2>
+          <p style="margin:0;color:var(--ink-soft);font-size:0.875rem;">Comparamos automaticamente os termos da vaga com o currículo que está salvo no seu editor.</p>
+          <label class="field">
+            <span>Requisitos e responsabilidades da vaga</span>
+            <textarea id="job-desc-input" rows="10" placeholder="Ex.: Buscamos Product Designer com experiência em Figma, Design Systems, pesquisa com usuários, métricas de produto, acessibilidade WCAG e trabalho com squads ágeis..."></textarea>
+          </label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="button button-accent" id="run-ats-match">Analisar aderência</button>
+            <button type="button" class="button button-outline" id="fill-sample-job">Carregar vaga de exemplo</button>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="score-meter">
+            <span class="score-number" id="ats-score-val">0</span>
+            <span>/ 100 pontos estruturais</span>
+          </div>
+          <div class="ats-progress-track" aria-hidden="true"><div class="ats-progress-fill" id="ats-progress-fill"></div></div>
+          <ul class="checklist" id="ats-checklist"></ul>
+
+          <div id="ats-keyword-results" hidden style="border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <strong>Aderência à descrição da vaga</strong>
+              <span class="tabular" id="ats-match-pct" style="font-weight:700;color:var(--accent);">0%</span>
+            </div>
+            <div class="keyword-columns">
+              <div>
+                <strong style="font-size:0.875rem;color:var(--success);">Presentes no currículo</strong>
+                <ul class="keyword-list" id="ats-found-list"></ul>
+              </div>
+              <div>
+                <strong style="font-size:0.875rem;color:var(--warn);">Sugestões para incluir</strong>
+                <ul class="keyword-list" id="ats-missing-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="ats-phrases-view" hidden style="padding:28px 0 64px;">
+      <div class="panel-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <h2 style="margin:0;font-family:Sora,sans-serif;font-size:1.35rem;">Frases orientadas a resultado</h2>
+          <div class="category-tabs" id="phrase-area-tabs" style="border-bottom:0;padding-bottom:0;"></div>
+        </div>
+        <div class="phrase-list" id="phrase-bank-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V7l20 18V7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>nexo</span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="modelos.html">Modelos (2.000)</a>
+        <a href="editor.html">Editor</a>
+        <a href="carta.html">Carta de Apresentação</a>
+      </div>
+      <small>Nexo. Guia de carreira e análise ATS.</small>
+    </div>
+  </footer>
+
+  <script src="templates-data.js"></script>
+  <script src="resume-renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

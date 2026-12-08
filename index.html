@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crie seu currículo profissional com 2.000 modelos premium inspirados nos principais criadores globais. Edite, valide para ATS e exporte em PDF A4.">
+  <title>Nexo | Criador de currículos com 2.000 modelos</title>
+
+  <!-- 1. Favicon, tema e compartilhamento -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1329'/%3E%3Cpath d='M9 24V8l14 16V8' fill='none' stroke='%233b82f6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b1329">
+  <meta name="og:type" content="website">
+  <meta name="og:site_name" content="Nexo">
+  <meta name="og:title" content="Nexo | Criador de currículos com 2.000 modelos">
+  <meta name="og:description" content="Explore 2.000 modelos de currículo, valide para ATS e baixe em PDF A4 sem cadastro. Tudo no seu navegador.">
+  <meta name="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Crect width='1200' height='630' fill='%230b1329'/%3E%3Cpath d='M460 480V150l280 330V150' fill='none' stroke='%233b82f6' stroke-width='60' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='820' y='360' font-family='Arial,sans-serif' font-size='72' font-weight='bold' fill='%23ffffff'%3Enexo%3C/text%3E%3Ctext x='820' y='440' font-family='Arial,sans-serif' font-size='32' fill='%23cbd5e1'%3E2.000 modelos de currículo%3C/text%3E%3C/svg%3E">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nexo | Criador de currículos com 2.000 modelos">
+  <meta name="twitter:description" content="Explore 2.000 modelos de currículo, valide para ATS e baixe em PDF A4 sem cadastro.">
+
+  <!-- 9. PWA: manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- 2. SEO estruturado (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Nexo",
+    "description": "Criador de currículos com 2.000 modelos premium, validação ATS e exportação PDF A4.",
+    "url": "https://nexo.example.com/",
+    "inLanguage": "pt-BR",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Nexo"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Os 2.000 modelos são realmente diferentes entre si?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. O catálogo combina 25 estruturas de layout distintas com 8 acabamentos tipográficos e 10 paletas profissionais."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como baixar o currículo em PDF sem marca d'água?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No editor ou na página de carta de apresentação, clique em Baixar PDF e escolha \"Salvar como PDF\" na janela de impressão. A folha é configurada em formato A4 exato com cores preservadas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Meus dados ficam salvos se eu trocar de modelo ou página?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Suas informações permanecem armazenadas localmente no navegador e são aplicadas automaticamente ao trocar entre modelos, carta de apresentação e verificador ATS."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual modelo devo escolher para sistemas como Gupy e Workday?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Na página Modelos, utilize a aba ATS & Corporativo. Estruturas de coluna única como Clássico Harvard e ATS Puro Universal maximizam a leitura automática por robôs de triagem."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="resume-templates.css">
+</head>
+<body data-page="home">
+  <script>
+    // Aplica o tema salvo ANTES da pintura para evitar flash de tema claro
+    try {
+      var t = localStorage.getItem("nexo_theme");
+      if (!t) t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <!-- 3. Banner de retomada (preenchido via JS) -->
+  <div class="resume-banner" id="resume-banner" hidden>
+    <div class="resume-banner-inner container">
+      <span class="resume-banner-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4v4l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <p id="resume-banner-text">Continuar de onde parou.</p>
+      <a class="button button-accent button-sm" id="resume-banner-open" href="editor.html">Abrir editor</a>
+      <button type="button" class="resume-banner-close" id="resume-banner-close" aria-label="Dispensar banner">×</button>
+    </div>
+  </div>
+
+  <header class="site-header header-hero" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Nexo, página inicial">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V7l20 18V7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>nexo</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a class="active" href="index.html">Início</a>
+        <a href="modelos.html">Modelos</a>
+        <a href="editor.html">Editor</a>
+        <a href="carta.html">Carta de Apresentação</a>
+        <a href="ats.html">Guia e ATS</a>
+      </nav>
+      <div class="header-right">
+        <!-- 6. Toggle de tema -->
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M2.5 12h2.5M19 12h2.5M4.5 19.5l1.8-1.8M17.7 6.3l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="button button-light" href="editor.html">Criar currículo</a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Menu móvel">
+      <a href="index.html">Início</a>
+      <a href="modelos.html">Modelos (2.000)</a>
+      <a href="editor.html">Editor</a>
+      <a href="carta.html">Carta de Apresentação</a>
+      <a href="ats.html">Guia e ATS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-stage">
+      <div class="hero-center">
+        <h1>Seu próximo passo começa com um currículo claro.</h1>
+        <p class="hero-subtitle">Explore 2.000 modelos inspirados nos principais estúdios globais, personalize tudo em abas organizadas e baixe em PDF A4 sem cadastro.</p>
+        <a class="button button-accent" href="modelos.html">Explorar 2.000 modelos</a>
+
+        <!-- 8. Atalho: colar descrição da vaga -->
+        <div class="hero-vagachip" id="hero-vaga-chip">
+          <label for="hero-vaga-input">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex-shrink:0;"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 6h8M4 9h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <span>Colou a descrição da vaga?</span>
+          </label>
+          <div class="hero-vaga-input">
+            <input type="text" id="hero-vaga-input" placeholder="Cole o texto da vaga aqui…" autocomplete="off">
+            <button type="button" id="hero-vaga-go">Verificar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-workbench" aria-label="Bancada interativa de modelos">
+        <div class="workbench-bar">
+          <!-- 5. Tabs acessíveis: adicionado aria-selected + tabindex -->
+          <div class="segmented-tabs" id="hero-style-tabs" role="tablist" aria-label="Selecionar estilo na prévia">
+            <button type="button" role="tab" class="active" aria-selected="true" tabindex="0" data-hero-tpl="modern-sidebar-left--display-modern--cobalto">Estocolmo Tech</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-hero-tpl="classic-harvard--serif-editorial--grafite">Harvard Executivo</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-hero-tpl="modern-sidebar-right--sans-clean--petroleo">Zurique Produto</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-hero-tpl="editorial-swiss--serif-editorial--terracota">Basileia Editorial</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-hero-tpl="europass-structured--sans-clean--indigo">Bruxelas Europass</button>
+          </div>
+          <a class="button button-light" id="hero-use-tpl" href="editor.html?modelo=modern-sidebar-left--display-modern--cobalto">Abrir no editor</a>
+        </div>
+
+        <div class="workbench-body">
+          <div class="workbench-inspector">
+            <div>
+              <h2 id="hero-tpl-name">Estocolmo Azul 9</h2>
+              <p id="hero-tpl-desc">Barra lateral escura contrastante à esquerda com foto ou monograma e conteúdo principal amplo.</p>
+            </div>
+            <div class="workbench-meta-list">
+              <div class="workbench-meta-row"><span>Referência</span><strong id="hero-tpl-insp">Estilo Resume.io &amp; Pikachu</strong></div>
+              <div class="workbench-meta-row"><span>Estrutura</span><strong id="hero-tpl-cols">2 colunas</strong></div>
+              <div class="workbench-meta-row"><span>Leitura ATS</span><strong id="hero-tpl-ats">ATS Alto</strong></div>
+              <div class="workbench-meta-row"><span>Área sugerida</span><strong id="hero-tpl-cat">Moderno &amp; Tech</strong></div>
+            </div>
+            <a class="button button-accent" href="editor.html">Editar com seus dados</a>
+          </div>
+          <div class="workbench-canvas">
+            <div class="hero-mini-frame" id="hero-preview-mount"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Comparador lado a lado -->
+      <div class="hero-comparator" id="hero-comparator" aria-label="Comparador de modelos lado a lado">
+        <div class="hero-comparator-label">
+          <span>Compare modelos com seus dados</span>
+          <button type="button" id="hero-comparator-toggle" aria-pressed="false">Comparar 2 estilos</button>
+        </div>
+        <div class="hero-comparator-grid" id="hero-comparator-grid" hidden>
+          <div class="hero-comparator-panel" data-which="a">
+            <select id="hero-compare-a" aria-label="Modelo A para comparação"></select>
+            <div class="hero-comparator-preview" id="hero-compare-preview-a"></div>
+            <a class="hero-comparator-link" id="hero-compare-use-a" href="editor.html">Usar este modelo</a>
+          </div>
+          <div class="hero-comparator-vs" aria-hidden="true">VS</div>
+          <div class="hero-comparator-panel" data-which="b">
+            <select id="hero-compare-b" aria-label="Modelo B para comparação"></select>
+            <div class="hero-comparator-preview" id="hero-compare-preview-b"></div>
+            <a class="hero-comparator-link" id="hero-compare-use-b" href="editor.html">Usar este modelo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Do rascunho ao PDF sem atrito.</h2>
+          <p>Cada página do Nexo resolve uma etapa da candidatura com salvamento automático no navegador.</p>
+        </div>
+        <div class="feature-split-grid">
+          <article class="feature-item">
+            <h3>Catálogo com 2.000 variações reais</h3>
+            <p>São 25 arquiteturas distintas combinadas com 8 acabamentos tipográficos e 10 paletas curadas de plataformas como Resume.io, FlowCV, Novorésumé, Zety, Enhancv, Canva e Harvard.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Editor em abas com carta integrada</h3>
+            <p>Preencha experiências, competências com nível, projetos e gere uma carta de apresentação com a mesma identidade visual do seu currículo.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Verificador de compatibilidade ATS</h3>
+            <p>Cole a descrição da vaga para descobrir palavras-chave ausentes, medir aderência e corrigir lacunas antes de enviar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section page-section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Arquiteturas para cada carreira.</h2>
+          <p>Visualize quatro direções visuais e abra a galeria completa para filtrar por profissão, foto, colunas e estilo.</p>
+        </div>
+        <!-- 4. Grid com data-arch-lazy para renderização preguiçosa -->
+        <div class="architecture-grid" id="home-arch-grid"></div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Perguntas frequentes</h2>
+          <p>Respostas diretas sobre privacidade, formato A4 e edição contínua.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Os 2.000 modelos são realmente diferentes entre si?</summary>
+            <p>Sim. O catálogo combina 25 estruturas de layout distintas (coluna única ATS, barra lateral escura, painel direito tonal, grade suíça, linha do tempo, Europass, duotone assimétrico, faixa diagonal, jurídico e mais) com 8 acabamentos tipográficos e 10 paletas profissionais.</p>
+          </details>
+          <details>
+            <summary>Como baixar o currículo em PDF sem marca d'água?</summary>
+            <p>No editor ou na página de carta de apresentação, clique em Baixar PDF e escolha "Salvar como PDF" na janela de impressão. A folha é configurada em formato A4 exato com cores preservadas.</p>
+          </details>
+          <details>
+            <summary>Meus dados ficam salvos se eu trocar de modelo ou página?</summary>
+            <p>Sim. Suas informações permanecem armazenadas localmente no navegador e são aplicadas automaticamente ao trocar entre modelos, carta de apresentação e verificador ATS.</p>
+          </details>
+          <details>
+            <summary>Qual modelo devo escolher para sistemas como Gupy e Workday?</summary>
+            <p>Na página Modelos, utilize a aba ATS &amp; Corporativo. Estruturas de coluna única como Clássico Harvard e ATS Puro Universal maximizam a leitura automática por robôs de triagem.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Sua trajetória merece clareza.</h2>
+            <p>Abra o editor agora ou compare lado a lado os modelos no catálogo completo.</p>
+          </div>
+          <div class="cta-band-actions">
+            <a class="button button-light" href="editor.html">Abrir editor agora</a>
+            <!-- 10. Compartilhar via link -->
+            <button type="button" class="button button-outline-ghost" id="cta-share-btn">
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M5.3 7.2 4 8.5a2.5 2.5 0 0 0 3.5 3.5l1.3-1.3M10.7 8.8 12 7.5A2.5 2.5 0 0 0 8.5 4L7.2 5.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              Copiar link do meu currículo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V7l20 18V7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>nexo</span>
+      </a>
+      <div class="footer-links">
+        <a href="modelos.html">Modelos (2.000)</a>
+        <a href="editor.html">Editor</a>
+        <a href="carta.html">Carta de Apresentação</a>
+        <a href="ats.html">Guia e ATS</a>
+      </div>
+      <small>Nexo. Seus dados ficam salvos apenas no seu navegador.</small>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="templates-data.js"></script>
+  <script src="resume-renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Node (caso use build/ferramentas no futuro)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Editores / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Backups locais de estado (não commitar dados de usuário)
+*.bak
+backup-*.json
