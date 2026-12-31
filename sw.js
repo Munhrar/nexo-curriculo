@@ -1,5 +1,5 @@
 /* Service worker do Nexo — cache-first para funcionar offline (PWA) */
-const CACHE = "nexo-cache-v1";
+const CACHE = "nexo-cache-v2";
 const ASSETS = [
   "index.html",
   "modelos.html",
@@ -10,7 +10,7 @@ const ASSETS = [
   "resume-templates.css",
   "templates-data.js",
   "resume-renderer.js",
-  "app.js",
+  "app.js","freya-nuvem-nexo.js","freya-nexo-ui.js","freya-ligacao-nexo.js",
   "editor.js",
   "editor.css",
   "manifest.json",
